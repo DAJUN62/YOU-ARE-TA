@@ -1,0 +1,60 @@
+<view class="profile-page">
+    <view class="profile-head">
+        <text class="profile-eyebrow">再认识一下</text>
+        <text class="profile-title">让 TA 更懂你</text>
+        <text class="profile-desc">填过的资料会按手机号记住，下次登录不用重复输入。</text>
+    </view>
+
+    <view class="form-card">
+        <view class="field-block">
+            <text class="field-label">年龄</text>
+            <input
+                class="field-input"
+                type="number"
+                maxlength="3"
+                placeholder="例如 28"
+                placeholder-class="field-placeholder"
+                value="{{age}}"
+                bindinput="onAgeInput"
+            />
+            <text class="field-error" wx:if="{{ageError}}">{{ageError}}</text>
+        </view>
+
+        <view class="field-block">
+            <text class="field-label">性别</text>
+            <view class="option-row">
+                <view
+                    class="option-chip {{gender === item.value ? 'option-chip-active' : ''}}"
+                    wx:for="{{genderOptions}}"
+                    wx:key="value"
+                    data-value="{{item.value}}"
+                    bindtap="onGenderTap"
+                >{{item.label}}</view>
+            </view>
+            <text class="field-error" wx:if="{{genderError}}">{{genderError}}</text>
+        </view>
+
+        <view class="field-block">
+            <view class="field-label-row">
+                <text class="field-label">兴趣爱好</text>
+                <text class="field-counter">{{selectedHobbies.length}} / {{hobbyMax}}</text>
+            </view>
+            <view class="option-row">
+                <view
+                    class="option-chip {{selectedHobbies.indexOf(item.value) >= 0 ? 'option-chip-active' : ''}}"
+                    wx:for="{{hobbyOptions}}"
+                    wx:key="value"
+                    data-value="{{item.value}}"
+                    bindtap="onHobbyTap"
+                >{{item.label}}</view>
+            </view>
+            <text class="field-note">选填，最多 {{hobbyMax}} 项</text>
+        </view>
+    </view>
+
+    <text class="hint" wx:if="{{hintText}}">{{hintText}}</text>
+    <text class="error-text" wx:if="{{errorText}}">{{errorText}}</text>
+
+    <button class="save-button" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存并继续</button>
+    <text class="skip-link" bindtap="onSkip">暂时跳过</text>
+</view>

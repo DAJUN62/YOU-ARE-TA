@@ -1,0 +1,250 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 64rpx 32rpx 64rpx;
+    background: #f8f6f3;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 36rpx;
+}
+
+.eyebrow {
+    color: #b08d75;
+    font-size: 21rpx;
+    letter-spacing: 8rpx;
+}
+
+.title {
+    margin-top: 14rpx;
+    font-size: 56rpx;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #2f2a26;
+}
+
+.subtitle {
+    margin-top: 30rpx;
+    color: #9a8d82;
+    font-size: 28rpx;
+    letter-spacing: 3rpx;
+    line-height: 1.9;
+}
+
+.center-state {
+    display: flex;
+    min-height: 320rpx;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.spinner {
+    width: 44rpx;
+    height: 44rpx;
+    border: 6rpx solid #e9ded5;
+    border-top-color: #a9795f;
+    border-radius: 50%;
+}
+
+.state-hint {
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    color: #8b8179;
+}
+
+.login-wrap {
+    padding-top: 96rpx;
+}
+
+.login-wrap .hero {
+    margin-bottom: 88rpx;
+}
+
+.privacy-note {
+    display: block;
+    margin-top: 28rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #a79c92;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32rpx;
+    border-radius: 24rpx;
+    background: #f0e5da;
+}
+
+.profile-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-label {
+    font-size: 24rpx;
+    color: #8a6a52;
+}
+
+.profile-value {
+    margin-top: 10rpx;
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #5d4433;
+}
+
+.profile-arrow {
+    font-size: 26rpx;
+    color: #8a6a52;
+}
+
+.new-button {
+    margin-top: 28rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #9c6b4f;
+    border-radius: 20rpx;
+}
+
+.new-button::after {
+    border: none;
+}
+
+.topic-button,
+.voice-button {
+    margin-top: 18rpx;
+    height: 84rpx;
+    line-height: 84rpx;
+    font-size: 28rpx;
+    color: #9c6b4f;
+    background: #ffffff;
+    border: 2rpx solid #e4d5c6;
+    border-radius: 20rpx;
+}
+
+.topic-button::after,
+.voice-button::after {
+    border: none;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 48rpx 8rpx 20rpx;
+}
+
+.section-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #2f2a26;
+}
+
+.section-count {
+    font-size: 24rpx;
+    color: #a79c92;
+}
+
+.state-card {
+    display: flex;
+    min-height: 280rpx;
+    padding: 40rpx;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.state-icon {
+    font-size: 56rpx;
+    color: #c8b3a2;
+}
+
+.state-title {
+    margin-top: 20rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #2f2a26;
+}
+
+.state-description {
+    margin-top: 12rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #8b8179;
+}
+
+.ghost-button {
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #9c6b4f;
+    background: #f4ede6;
+}
+
+.ghost-button::after {
+    border: none;
+}
+
+.list {
+    border-radius: 24rpx;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 28rpx;
+    border-bottom: 2rpx solid #f2eeea;
+}
+
+.item-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.item-title {
+    font-size: 29rpx;
+    color: #2f2a26;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.item-time {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #a79c92;
+}
+
+.item-delete {
+    flex-shrink: 0;
+    margin-left: 24rpx;
+    padding: 10rpx 20rpx;
+    font-size: 24rpx;
+    color: #b0756a;
+    background: #fbf1ee;
+    border-radius: 14rpx;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 56rpx;
+}
+
+.footer-link {
+    font-size: 25rpx;
+    color: #a79c92;
+}

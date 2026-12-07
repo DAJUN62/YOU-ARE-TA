@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "TA",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
+}

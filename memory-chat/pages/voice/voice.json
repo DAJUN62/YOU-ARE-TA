@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "语音聊天",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel",
+    "brand-ta": "../../components/brand-ta/brand-ta"
+  }
+}

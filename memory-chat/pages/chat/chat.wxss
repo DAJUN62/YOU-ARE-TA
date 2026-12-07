@@ -1,0 +1,390 @@
+.chat-page {
+    height: 100vh;
+    overflow: hidden; /* 禁止整页滚动，滚动只发生在 message-list 内 */
+    background: #f8f6f3;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.chat-shell {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.center-state {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.spinner {
+    width: 44rpx;
+    height: 44rpx;
+    border: 6rpx solid #e9ded5;
+    border-top-color: #a9795f;
+    border-radius: 50%;
+}
+
+.state-hint {
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    color: #8b8179;
+}
+
+.login-wrap {
+    padding: 120rpx 32rpx 0;
+}
+
+.login-tip-text {
+    display: block;
+    margin-bottom: 32rpx;
+    text-align: center;
+    font-size: 28rpx;
+    color: #8b8179;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22rpx 32rpx 20rpx;
+    border-bottom: 2rpx solid #eee8e1;
+    background: #fdfcfa;
+}
+
+.topbar-title {
+    flex: 1;
+    font-size: 29rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+    color: #2f2a26;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.topbar-memory {
+    flex-shrink: 0;
+    margin-left: 20rpx;
+    font-size: 23rpx;
+    color: #a9795f;
+}
+
+.message-list {
+    flex: 1;
+    /* 关键：flex 子项默认 min-height:auto 会被内容撑开，导致 scroll-view 没有可滚动区域，
+       scroll-into-view / scroll-top 全部失效。设为 0 才能真正滚动。 */
+    min-height: 0;
+    padding: 24rpx 28rpx 16rpx;
+    box-sizing: border-box;
+}
+
+/* 跨天的日期分隔：当天不出这条，只留时间 */
+.date-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12rpx 0 36rpx;
+}
+
+.date-divider::before,
+.date-divider::after {
+    content: '';
+    flex: 1;
+    height: 2rpx;
+    background: #ded3c8;
+}
+
+.date-divider-text {
+    padding: 0 20rpx;
+    font-size: 21rpx;
+    letter-spacing: 2rpx;
+    color: #9c8c7e;
+    background: #f8f6f3;
+}
+
+.history-status {
+    padding: 8rpx 0 24rpx;
+    text-align: center;
+    font-size: 22rpx;
+    color: #b0a49a;
+}
+
+.empty-chat {
+    display: flex;
+    margin-top: 160rpx;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.empty-title {
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #6d5b4c;
+}
+
+.empty-desc {
+    max-width: 480rpx;
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    line-height: 1.8;
+    color: #a0958b;
+}
+
+.msg-row {
+    display: flex;
+    margin-bottom: 34rpx;
+    flex-direction: row;
+    align-items: flex-start;
+    animation: msg-in 260ms ease-out both;
+}
+
+/* 新消息淡入上移；首屏历史消息同样轻入，不做逐条 delaying，避免整屏闪动 */
+@keyframes msg-in {
+    from { opacity: 0; transform: translateY(12rpx); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.msg-row-bot {
+    flex-direction: row;
+}
+
+.msg-row-user {
+    flex-direction: row-reverse;
+}
+
+.msg-avatar {
+    display: flex;
+    flex-shrink: 0;
+    width: 60rpx;
+    height: 60rpx;
+    margin: 0 16rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 21rpx;
+    letter-spacing: 0;
+}
+
+.msg-avatar-bot {
+    background: #efe7df;
+    color: #7a5a45;
+}
+
+.msg-avatar-user {
+    background: #9c6b4f;
+    color: #ffffff;
+}
+
+.msg-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.msg-row-bot .msg-main {
+    align-items: flex-start;
+}
+
+.msg-row-user .msg-main {
+    align-items: flex-end;
+}
+
+.bubble {
+    max-width: 100%;
+    padding: 20rpx 26rpx;
+    box-shadow: 0 6rpx 22rpx rgba(84, 62, 46, 0.05);
+}
+
+.bubble-user {
+    background: #9c6b4f;
+    border-radius: 28rpx 8rpx 28rpx 28rpx;
+}
+
+.bubble-bot {
+    background: #ffffff;
+    border: 2rpx solid #eee8e1;
+    border-radius: 8rpx 28rpx 28rpx 28rpx;
+}
+
+.bubble-text {
+    font-size: 28rpx;
+    line-height: 1.7;
+    letter-spacing: 0.4rpx;
+    word-break: break-all;
+    white-space: pre-wrap;
+    color: #2f2a26;
+}
+
+.bubble-user .bubble-text {
+    color: #ffffff;
+}
+
+.bubble-typing {
+    display: flex;
+    height: 34rpx;
+    align-items: center;
+}
+
+.typing-dot {
+    width: 10rpx;
+    height: 10rpx;
+    margin-right: 9rpx;
+    border-radius: 50%;
+    background: #b0a49a;
+    animation: typing-pulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes typing-pulse {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-5rpx); }
+}
+
+/* 图片气泡：去掉文字内边距，让图片顶满圆角，整张可见 */
+.bubble-image-wrap {
+    padding: 6rpx;
+    overflow: hidden;
+}
+
+.bubble-image {
+    display: block;
+    width: 420rpx;
+    max-width: 100%;
+    border-radius: 18rpx;
+    background: #eee8e1;
+}
+
+.msg-time {
+    margin: 10rpx 10rpx 0;
+    font-size: 21rpx;
+    color: #b0a49a;
+}
+
+.list-bottom {
+    height: 12rpx;
+}
+
+.error-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18rpx 28rpx;
+    background: #fbf0ec;
+}
+
+.error-text {
+    flex: 1;
+    font-size: 24rpx;
+    line-height: 1.5;
+    color: #a8503f;
+}
+
+.error-action {
+    flex-shrink: 0;
+    margin-left: 20rpx;
+    font-size: 24rpx;
+    color: #9c6b4f;
+}
+
+.composer {
+    display: flex;
+    align-items: flex-end;
+    padding: 16rpx 24rpx 24rpx;
+    border-top: 2rpx solid #eee8e1;
+    background: #fdfcfa;
+}
+
+/* 图片按钮：纯 WXSS 画的小相框，不用 emoji */
+.composer-image {
+    position: relative;
+    flex-shrink: 0;
+    width: 76rpx;
+    height: 76rpx;
+    margin-right: 16rpx;
+    border: 2rpx solid #ded3c8;
+    border-radius: 38rpx;
+    background: #faf6f2;
+}
+
+.image-icon-frame {
+    position: absolute;
+    left: 17rpx;
+    top: 19rpx;
+    width: 38rpx;
+    height: 34rpx;
+    border: 3rpx solid #9c6b4f;
+    border-radius: 6rpx;
+}
+
+.image-icon-sun {
+    position: absolute;
+    left: 25rpx;
+    top: 27rpx;
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    background: #a9795f;
+}
+
+.image-icon-ridge {
+    position: absolute;
+    left: 22rpx;
+    top: 46rpx;
+    width: 30rpx;
+    height: 3rpx;
+    background: #9c6b4f;
+    transform: rotate(-28deg);
+}
+
+/* auto-height 下高度由内容决定，min-height 保证单行时与按钮等高；max-height 用 textarea 属性控制 */
+.composer-input {
+    flex: 1;
+    min-height: 40rpx;
+    padding: 18rpx 24rpx;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    color: #2f2a26;
+    background: #f3eee9;
+    border: 2rpx solid transparent;
+    border-radius: 38rpx;
+    box-sizing: border-box;
+}
+
+.composer-input-focused {
+    border-color: #c9ab95;
+    background: #ffffff;
+}
+
+.composer-placeholder {
+    color: #b0a49a;
+}
+
+.composer-send,
+.composer-stop {
+    flex-shrink: 0;
+    margin-left: 16rpx;
+    padding: 0 30rpx;
+    height: 76rpx;
+    line-height: 76rpx;
+    font-size: 27rpx;
+    letter-spacing: 2rpx;
+    color: #ffffff;
+    background: #9c6b4f;
+    border-radius: 38rpx;
+}
+
+.composer-send-idle {
+    background: #cdbcae;
+}
+
+.composer-stop {
+    background: #a8503f;
+}

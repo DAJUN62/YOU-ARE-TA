@@ -1,0 +1,152 @@
+.profile-page {
+    min-height: 100vh;
+    padding: 56rpx 40rpx 64rpx;
+    box-sizing: border-box;
+    background: #f8f6f3;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.profile-head {
+    margin-bottom: 44rpx;
+}
+
+.profile-eyebrow {
+    display: block;
+    margin-bottom: 12rpx;
+    font-size: 23rpx;
+    letter-spacing: 3rpx;
+    color: #a9795f;
+}
+
+.profile-title {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 500;
+    color: #2f2a26;
+}
+
+.profile-desc {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 25rpx;
+    line-height: 1.7;
+    color: #8b8179;
+}
+
+.form-card {
+    padding: 12rpx 32rpx 8rpx;
+    border: 2rpx solid #eee8e1;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.field-block {
+    padding: 28rpx 0;
+    border-bottom: 2rpx solid #f2ece6;
+}
+
+.field-block:last-child {
+    border-bottom: none;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 18rpx;
+    font-size: 26rpx;
+    color: #6d5b4c;
+}
+
+.field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.field-counter {
+    font-size: 22rpx;
+    color: #b0a49a;
+}
+
+.field-input {
+    width: 100%;
+    height: 76rpx;
+    padding: 0 24rpx;
+    box-sizing: border-box;
+    font-size: 28rpx;
+    color: #2f2a26;
+    background: #f8f4f0;
+    border: 2rpx solid transparent;
+    border-radius: 16rpx;
+}
+
+.field-placeholder {
+    color: #b0a49a;
+}
+
+.option-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.option-chip {
+    margin: 0 16rpx 16rpx 0;
+    padding: 14rpx 28rpx;
+    font-size: 26rpx;
+    color: #6d5b4c;
+    background: #f8f4f0;
+    border: 2rpx solid transparent;
+    border-radius: 30rpx;
+}
+
+.option-chip-active {
+    color: #ffffff;
+    background: #9c6b4f;
+    border-color: #9c6b4f;
+}
+
+.field-note {
+    display: block;
+    margin-top: -2rpx;
+    font-size: 21rpx;
+    color: #b0a49a;
+}
+
+.field-error {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #a8503f;
+}
+
+.hint {
+    display: block;
+    margin-top: 28rpx;
+    font-size: 23rpx;
+    color: #a9795f;
+}
+
+.error-text {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 23rpx;
+    color: #a8503f;
+}
+
+.save-button {
+    margin-top: 48rpx;
+    height: 92rpx;
+    line-height: 92rpx;
+    font-size: 29rpx;
+    letter-spacing: 2rpx;
+    color: #ffffff;
+    background: #9c6b4f;
+    border-radius: 46rpx;
+}
+
+.skip-link {
+    display: block;
+    margin-top: 30rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #a79c92;
+}

@@ -1,0 +1,103 @@
+<view class="chat-page">
+    <view wx:if="{{authState === 'checking'}}" class="center-state">
+        <view class="spinner"></view>
+        <text class="state-hint">正在打开…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="login-wrap">
+        <text class="login-tip-text">登录后才能接着聊</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <view wx:else class="chat-shell">
+        <view class="topbar">
+            <text class="topbar-title">{{title}}</text>
+            <text class="topbar-memory" bindtap="onOpenMemory">TA记得 {{memoryCount}} 件事 ›</text>
+        </view>
+
+        <scroll-view
+            id="message-list"
+            class="message-list"
+            scroll-y
+            scroll-into-view="{{scrollTarget}}"
+            scroll-top="{{scrollTopValue}}"
+            scroll-with-animation="{{false}}"
+            upper-threshold="60"
+            lower-threshold="80"
+            bindscroll="onScroll"
+            bindscrolltoupper="onScrollToUpper"
+            bindscrolltolower="onScrollToLower"
+        >
+            <view wx:if="{{historyStatus && messages.length > 0}}" class="history-status">{{historyStatus}}</view>
+            <view wx:if="{{messages.length === 0}}" class="empty-chat">
+                <text class="empty-title">随便聊聊吧</text>
+                <text class="empty-desc">说点什么事、问个问题都行。聊着聊着，慢慢就懂你了。</text>
+            </view>
+            <block wx:for="{{messages}}" wx:key="key">
+                <view wx:if="{{item.dateLabel}}" class="date-divider">
+                    <text class="date-divider-text">{{item.dateLabel}}</text>
+                </view>
+                <view
+                    id="msg-{{item.key}}"
+                    class="msg-row {{item.role === 'user' ? 'msg-row-user' : 'msg-row-bot'}}"
+                >
+                    <view class="msg-avatar {{item.role === 'user' ? 'msg-avatar-user' : 'msg-avatar-bot'}}">{{item.role === 'user' ? '我' : 'TA'}}</view>
+                    <view class="msg-main">
+                        <view
+                            class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-bot'}} {{item.messageType === 'image' ? 'bubble-image-wrap' : ''}}"
+                            data-content="{{item.content}}"
+                            bindlongpress="onCopy"
+                        >
+                            <image
+                                wx:if="{{item.messageType === 'image' && item.imageUrl}}"
+                                class="bubble-image"
+                                src="{{item.imageUrl}}"
+                                mode="widthFix"
+                                data-index="{{index}}"
+                                bindtap="onPreviewImage"
+                            />
+                            <text wx:elif="{{item.content}}" class="bubble-text">{{item.content}}</text>
+                            <view wx:else class="bubble-typing">
+                                <view class="typing-dot"></view>
+                                <view class="typing-dot"></view>
+                                <view class="typing-dot"></view>
+                            </view>
+                        </view>
+                        <text wx:if="{{item.timeText}}" class="msg-time">{{item.timeText}}</text>
+                    </view>
+                </view>
+            </block>
+            <!-- 两个交替底部锚点：每次滚动切换目标，保证 scroll-into-view 值变化、进入会话时必定滚到底 -->
+            <view class="list-bottom" id="msg-bottom-a"></view>
+            <view class="list-bottom" id="msg-bottom-b"></view>
+        </scroll-view>
+
+        <view wx:if="{{errorText}}" class="error-bar">
+            <text class="error-text">{{errorText}}</text>
+            <text class="error-action" bindtap="onRetry">重新生成</text>
+        </view>
+
+        <view class="composer">
+            <view class="composer-image" bindtap="onChooseImage" aria-label="发送图片">
+                <view class="image-icon-frame"></view>
+                <view class="image-icon-sun"></view>
+                <view class="image-icon-ridge"></view>
+            </view>
+            <textarea
+                class="composer-input {{inputFocused ? 'composer-input-focused' : ''}}"
+                value="{{input}}"
+                bindinput="onInput"
+                bindfocus="onInputFocus"
+                bindblur="onInputBlur"
+                placeholder="说点什么…"
+                placeholder-class="composer-placeholder"
+                auto-height
+                max-height="200"
+                show-confirm-bar="{{false}}"
+                cursor-spacing="16"
+            />
+            <view wx:if="{{generating && canStop}}" class="composer-stop" bindtap="onStop">停止</view>
+            <view wx:else class="composer-send {{input ? '' : 'composer-send-idle'}}" bindtap="onSend">发送</view>
+        </view>
+    </view>
+</view>

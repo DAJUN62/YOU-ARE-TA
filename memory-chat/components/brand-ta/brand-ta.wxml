@@ -1,0 +1,7 @@
+<view class="wrap">
+    <view class="brand brand-{{size}}">
+        <text class="letter letter-t">T</text>
+        <text class="letter letter-a">A</text>
+    </view>
+    <view class="rule rule-{{size}}"></view>
+</view>

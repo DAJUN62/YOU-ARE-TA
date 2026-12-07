@@ -1,0 +1,23 @@
+# WorkBuddy 内部工作日志与临时文件（含调试信息，不对外）
+.workbuddy/
+
+# WorkBuddy 应用卡本地绑定 marker
+.wbapp_*.genie
+.wbapp_*.privacy.json
+
+# 依赖目录（体积大，且可由 package.json 还原）
+node_modules/
+
+# 环境变量与真实密钥
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+credentials*.json
+
+# 系统 / 编辑器生成物
+.DS_Store
+Thumbs.db
+*.log

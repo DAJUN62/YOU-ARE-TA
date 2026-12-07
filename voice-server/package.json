@@ -1,0 +1,16 @@
+{
+  "name": "ta-voice-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TA 语音聊天服务端代理：腾讯云一句话识别 ASR + 语音合成 TTS（支持本人一句话复刻音色）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "tencentcloud-sdk-nodejs": "^4.0.0"
+  }
+}

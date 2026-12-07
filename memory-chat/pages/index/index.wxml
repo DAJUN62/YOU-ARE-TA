@@ -1,0 +1,80 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="center-state">
+        <view class="spinner"></view>
+        <text class="state-hint">正在打开…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="login-wrap">
+        <view class="hero">
+            <text class="eyebrow">起初只是</text>
+            <brand-ta size="large" />
+            <text class="subtitle">越聊，越懂你</text>
+        </view>
+        <login-panel bind:signedin="onSignedIn" />
+        <text class="privacy-note">只有你自己能看到你的对话和记忆。</text>
+    </view>
+
+    <view wx:else>
+        <view class="hero">
+            <text class="eyebrow">起初只是</text>
+            <brand-ta size="large" />
+            <text class="subtitle">越聊，越懂你</text>
+        </view>
+
+        <view class="profile-card" bindtap="onOpenMemory">
+            <view class="profile-left">
+                <text class="profile-label">她对你的了解</text>
+                <text class="profile-value">已记住 {{memoryCount}} 件事</text>
+            </view>
+            <text class="profile-arrow">查看 ›</text>
+        </view>
+
+        <button class="new-button" loading="{{creating}}" disabled="{{creating}}" bindtap="onNewChat">开始一段新对话</button>
+        <button class="topic-button" bindtap="onOpenTopics">看看聊什么 · 为你推荐</button>
+        <button class="voice-button" bindtap="onOpenVoice">语音聊天 · 像打电话一样</button>
+
+        <view class="section-head">
+            <text class="section-title">聊过的事</text>
+            <text class="section-count">{{conversations.length}} 段</text>
+        </view>
+
+        <view wx:if="{{viewState === 'loading'}}" class="center-state">
+            <view class="spinner"></view>
+            <text class="state-hint">正在读取…</text>
+        </view>
+
+        <view wx:elif="{{viewState === 'error'}}" class="state-card">
+            <text class="state-title">加载失败</text>
+            <text class="state-description">{{errorText}}</text>
+            <button class="ghost-button" bindtap="onRetry">重新加载</button>
+        </view>
+
+        <view wx:elif="{{viewState === 'empty'}}" class="state-card">
+            <text class="state-icon">○</text>
+            <text class="state-title">还没有聊过</text>
+            <text class="state-description">点上面的按钮，随便说点什么开始。说得越多，她越懂你。</text>
+        </view>
+
+        <view wx:else class="list">
+            <view
+                class="list-item"
+                wx:for="{{conversations}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                data-cid="{{item.cid}}"
+                data-title="{{item.title}}"
+                bindtap="onOpenChat"
+            >
+                <view class="item-main">
+                    <text class="item-title">{{item.title}}</text>
+                    <text class="item-time">{{item.timeText}}</text>
+                </view>
+                <view class="item-delete" data-id="{{item.id}}" data-cid="{{item.cid}}" catchtap="onDelete">删除</view>
+            </view>
+        </view>
+
+        <view class="footer">
+            <text class="footer-link" bindtap="onSignOut">退出登录</text>
+        </view>
+    </view>
+</view>

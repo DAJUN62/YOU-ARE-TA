@@ -1,0 +1,56 @@
+<view class="page">
+    <view class="hero">
+        <text class="eyebrow">为你挑的</text>
+        <text class="title">聊点什么</text>
+        <text class="subtitle" wx:if="{{profileText}}">依据 {{profileText}} 推荐</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="center-state">
+        <view class="spinner"></view>
+        <text class="state-hint">正在挑选…</text>
+    </view>
+
+    <view wx:elif="{{errorText}}" class="state-card">
+        <text class="state-title">出了点问题</text>
+        <text class="state-description">{{errorText}}</text>
+        <button class="ghost-button" bindtap="onRetry">重试</button>
+    </view>
+
+    <view wx:elif="{{emptyText}}" class="state-card">
+        <text class="state-icon">○</text>
+        <text class="state-title">暂时没有推荐</text>
+        <text class="state-description">{{emptyText}}</text>
+    </view>
+
+    <view wx:else class="list">
+        <view class="notice" wx:if="{{newsNotice}}">{{newsNotice}}</view>
+
+        <view
+            class="topic"
+            wx:for="{{topics}}"
+            wx:key="topicId"
+            data-id="{{item.topicId}}"
+            bindtap="onOpenTopic"
+        >
+            <view class="topic-head">
+                <text class="rank">{{item.rank}}</text>
+                <text class="topic-title">{{item.title}}</text>
+                <text class="tag" wx:if="{{item.kind === 'news'}}">时事</text>
+            </view>
+            <text class="topic-summary">{{item.summary}}</text>
+            <view class="topic-meta">
+                <text class="category">{{item.category}}</text>
+                <text class="score">匹配 {{item.score}}</text>
+            </view>
+            <view class="news-block" wx:if="{{item.kind === 'news' && item.newsItems.length > 0}}">
+                <view class="news-item" wx:for="{{item.newsItems}}" wx:for-item="n" wx:key="title">
+                    <text class="news-title">{{n.title}}</text>
+                    <text class="news-time" wx:if="{{n.publishedAt}}">{{n.publishedAt}}</text>
+                </view>
+                <text class="stale" wx:if="{{item.stale}}">离线内容，非实时</text>
+            </view>
+        </view>
+    </view>
+
+    <button class="ghost-button footer-btn" bindtap="onGoChat">回去聊天</button>
+</view>

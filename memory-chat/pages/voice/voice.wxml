@@ -1,0 +1,64 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="center-state">
+        <view class="spinner"></view>
+        <text class="state-hint">正在打开…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="login-wrap">
+        <text class="login-tip">登录后才能跟她语音聊天</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <view wx:else class="voice-shell">
+        <view class="hero">
+            <text class="eyebrow">像打电话一样</text>
+            <brand-ta size="small" />
+            <text class="subtitle">{{voiceReady ? '点一下开始，再点一下结束。不用按住，说完了稍等一下就行。' : '语音服务端还没配好，先用文字聊吧。'}}</text>
+        </view>
+
+        <view class="orb-wrap">
+            <view class="orb {{listening ? 'orb-listening' : ''}} {{thinking ? 'orb-thinking' : ''}} {{speaking ? 'orb-speaking' : ''}}">
+                <text class="orb-text">{{orbText}}</text>
+            </view>
+        </view>
+
+        <text class="state-text">{{stateText}}</text>
+        <text class="state-sub" wx:if="{{active}}">连续对话中 · 说完稍等一下，她就会接话</text>
+        <text class="state-sub" wx:else>她记得 {{memoryCount}} 件关于你的事</text>
+
+        <view class="transcript">
+            <view wx:if="{{partialText}}" class="line line-user">
+                <text class="line-who">你</text>
+                <text class="line-text">{{partialText}}</text>
+            </view>
+            <view wx:if="{{lastUserText && !partialText}}" class="line line-user">
+                <text class="line-who">你</text>
+                <text class="line-text">{{lastUserText}}</text>
+            </view>
+            <view wx:if="{{replyText}}" class="line line-bot">
+                <text class="line-who">TA</text>
+                <text class="line-text">{{replyText}}</text>
+            </view>
+            <view wx:if="{{!partialText && !lastUserText && !replyText}}" class="line-empty">
+                <text>对话会显示在这里</text>
+            </view>
+        </view>
+
+        <view wx:if="{{errorText}}" class="error-bar">
+            <text>{{errorText}}</text>
+        </view>
+
+        <view class="controls">
+            <view
+                class="main-button {{active ? 'main-button-end' : ''}} {{(!voiceReady || !prepared) ? 'main-button-disabled' : ''}}"
+                bindtap="onToggleChat"
+            >
+                <text>{{preparing ? '正在准备…' : (active ? '结束聊天' : '开始聊天')}}</text>
+            </view>
+            <text class="back-link" bindtap="onOpenChat">回到对话列表</text>
+        </view>
+
+        <text class="note" wx:if="{{voiceReady}}">单击按钮开启或关闭语音对话，无需长按。语音由自建服务端完成识别与合成，需配置 HTTPS 域名、腾讯云密钥与小程序合法域名，并在真机使用；开发者工具与网页预览不支持录音。</text>
+        <text class="note" wx:else>语音服务端还没配置好：部署 voice-server 并填入 HTTPS 域名后，这里就能像打电话一样连续对话。文字聊天、长期记忆和手机号登录照常可用。</text>
+    </view>
+</view>

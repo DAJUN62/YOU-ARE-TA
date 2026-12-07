@@ -1,0 +1,47 @@
+.wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 600;
+    color: #9c6b4f;
+    line-height: 1.05;
+}
+
+.brand-large {
+    font-size: 104rpx;
+    letter-spacing: 16rpx;
+}
+
+.brand-small {
+    font-size: 60rpx;
+    letter-spacing: 10rpx;
+}
+
+.letter {
+    display: inline-block;
+}
+
+.letter-a {
+    transform: translateY(-6rpx);
+    color: #b98463;
+}
+
+.rule {
+    height: 2rpx;
+    margin-top: 12rpx;
+    background: #c8a88e;
+}
+
+.rule-large {
+    width: 132rpx;
+}
+
+.rule-small {
+    width: 80rpx;
+}

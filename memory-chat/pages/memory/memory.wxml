@@ -1,0 +1,88 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="center-state">
+        <view class="spinner"></view>
+        <text class="state-hint">正在打开…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="login-wrap">
+        <text class="login-tip-text">登录后才能看到她记住的事</text>
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <view wx:else>
+        <view class="hero">
+            <text class="eyebrow">越聊越懂你</text>
+            <text class="title">她对你的了解</text>
+            <text class="subtitle">只记你明确说过的事，拿不准的不记。记得不对的地方，随时改掉或删掉。</text>
+        </view>
+
+        <view class="summary-card">
+            <text class="summary-value">已经记住 {{total}} 件事</text>
+            <text class="summary-note">完整聊天记录一直都在，回到对话列表可以翻回去看。</text>
+        </view>
+
+        <view wx:if="{{viewState === 'loading'}}" class="center-state">
+            <view class="spinner"></view>
+            <text class="state-hint">正在读取…</text>
+        </view>
+
+        <view wx:elif="{{viewState === 'error'}}" class="state-card">
+            <text class="state-title">加载失败</text>
+            <text class="state-description">{{errorText}}</text>
+            <button class="ghost-button" bindtap="onRetry">重新加载</button>
+        </view>
+
+        <view wx:elif="{{viewState === 'empty'}}" class="state-card">
+            <text class="state-icon">○</text>
+            <text class="state-title">还没记住什么</text>
+            <text class="state-description">聊几次之后，关于你的事实、偏好、经历会慢慢出现在这里。也可以自己先补一条。</text>
+        </view>
+
+        <view wx:else>
+            <view class="group" wx:for="{{groups}}" wx:key="key">
+                <view class="group-head">
+                    <text class="group-title">{{item.label}}</text>
+                    <text class="group-count">{{item.count}} 条</text>
+                </view>
+                <view class="memory-item" wx:for="{{item.items}}" wx:for-item="entry" wx:key="id">
+                    <view class="memory-main">
+                        <text class="memory-text">{{entry.content}}</text>
+                        <text class="memory-time">{{entry.timeText}}</text>
+                    </view>
+                    <view class="memory-actions">
+                        <text class="memory-action" data-id="{{entry.id}}" bindtap="onEdit">改</text>
+                        <text class="memory-action memory-action-delete" data-id="{{entry.id}}" bindtap="onDelete">删</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <button class="add-button" bindtap="onAdd">+ 手动补一条</button>
+        <view class="footer">
+            <text class="footer-link" bindtap="onBack">回到对话</text>
+        </view>
+    </view>
+
+    <view wx:if="{{showEditor}}" class="mask" bindtap="onCloseEditor">
+        <view class="editor" catchtap="noop">
+            <text class="editor-title">{{editorTitle}}</text>
+            <textarea
+                class="editor-input"
+                value="{{editorContent}}"
+                bindinput="onEditorInput"
+                placeholder="写一件她该记住的事…"
+                placeholder-class="editor-placeholder"
+                maxlength="120"
+                auto-height
+            />
+            <text class="editor-label">归到哪一类</text>
+            <picker mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+                <view class="picker-field">{{categoryLabel}} ›</view>
+            </picker>
+            <view class="editor-actions">
+                <view class="editor-cancel" bindtap="onCloseEditor">取消</view>
+                <view class="editor-save" bindtap="onSave">保存</view>
+            </view>
+        </view>
+    </view>
+</view>
