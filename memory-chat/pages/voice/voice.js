@@ -3,7 +3,7 @@ const chat = require('../../utils/chat')
 const recall = require('../../utils/recall')
 const toneRouter = require('../../utils/tone')
 const slang = require('../../utils/slang')
-const { TurnController, splitForSpeech } = require('../../utils/turn-taking')
+const { TurnController, VadGate, splitForSpeech } = require('../../utils/turn-taking')
 const asr = require('../../utils/asr')
 const tts = require('../../utils/tts')
 
@@ -235,7 +235,11 @@ Page({
         let sum = 0
         for (let i = 0; i < samples.length; i++) sum += Math.abs(samples[i])
         const avg = sum / samples.length
-        if (avg >= VAD_THRESHOLD) this.turn.onVoiceActivity()
+        // 四态 VAD 去抖：连续帧确认 + 音量平滑，抖动的一两帧不再触发/截断。
+        // 只要处于「说话中」或「停顿待确认」，就算作活跃，刷新结束计时。
+        const gate = this.vadGate || (this.vadGate = new VadGate({ threshold: VAD_THRESHOLD }))
+        const result = gate.push(avg)
+        if (result.speaking || result.justStarted) this.turn.onVoiceActivity()
     },
 
     handleRecordStop(res) {
@@ -353,6 +357,8 @@ Page({
         })
         turn.on('listen', () => {
             this.setData({ partialText: '' })
+            // 新一轮聆听重置 VAD 状态，避免上一轮的平滑值与帧计数带过来
+            if (this.vadGate) this.vadGate.reset()
             try {
                 this.recorder.start({
                     duration: RECORD_DURATION_MS,

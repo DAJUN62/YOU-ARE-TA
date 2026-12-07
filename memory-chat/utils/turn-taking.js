@@ -21,6 +21,94 @@ const STATE = {
     ENDED: 'ended',
 }
 
+// 借鉴 pipecat 的 VAD 四态机：QUIET → STARTING → SPEAKING → STOPPING → QUIET。
+// 用「连续帧计数」取代单帧阈值，抖动的一两帧不会立刻改变状态，减少误判停顿与插话。
+const VAD_STATE = {
+    QUIET: 'quiet',
+    STARTING: 'starting',
+    SPEAKING: 'speaking',
+    STOPPING: 'stopping',
+}
+
+const VAD_DEFAULTS = {
+    threshold: 260,          // 能量门槛（沿用 TA 原值）
+    startFrames: 2,          // 连续几帧超门槛才确认「开始说话」
+    stopFrames: 12,          // 连续几帧低于门槛才确认「说完了」（比 pipecat 长，中文说话停顿更多）
+    smoothing: 0.2,          // 指数平滑系数，抑制单帧尖峰
+}
+
+// 每帧喂入能量值，返回稳定后的 VAD 状态。纯函数式状态机，便于单测。
+class VadGate {
+    constructor(options) {
+        this.cfg = Object.assign({}, VAD_DEFAULTS, options || {})
+        this.state = VAD_STATE.QUIET
+        this.startCount = 0
+        this.stopCount = 0
+        this.prevEnergy = 0
+    }
+
+    reset() {
+        this.state = VAD_STATE.QUIET
+        this.startCount = 0
+        this.stopCount = 0
+        this.prevEnergy = 0
+    }
+
+    // energy: 当前帧的平均振幅；返回 { state, speaking, justStarted, justStopped }
+    push(energy) {
+        const e = Number(energy) || 0
+        // 指数平滑：value = a*new + (1-a)*prev
+        const smoothed = this.cfg.smoothing * e + (1 - this.cfg.smoothing) * this.prevEnergy
+        this.prevEnergy = smoothed
+        const active = smoothed >= this.cfg.threshold
+        const before = this.state
+        let justStarted = false
+        let justStopped = false
+
+        if (active) {
+            if (this.state === VAD_STATE.QUIET) {
+                this.state = VAD_STATE.STARTING
+                this.startCount = 1
+            } else if (this.state === VAD_STATE.STARTING) {
+                this.startCount += 1
+            } else if (this.state === VAD_STATE.STOPPING) {
+                // 停顿中被新的声音打断，回到说话
+                this.state = VAD_STATE.SPEAKING
+                this.stopCount = 0
+            }
+            if (this.state === VAD_STATE.STARTING && this.startCount >= this.cfg.startFrames) {
+                this.state = VAD_STATE.SPEAKING
+                this.startCount = 0
+                justStarted = true
+            }
+        } else {
+            if (this.state === VAD_STATE.STARTING) {
+                this.state = VAD_STATE.QUIET
+                this.startCount = 0
+            } else if (this.state === VAD_STATE.SPEAKING) {
+                this.state = VAD_STATE.STOPPING
+                this.stopCount = 1
+            } else if (this.state === VAD_STATE.STOPPING) {
+                this.stopCount += 1
+            }
+            if (this.state === VAD_STATE.STOPPING && this.stopCount >= this.cfg.stopFrames) {
+                this.state = VAD_STATE.QUIET
+                this.stopCount = 0
+                justStopped = true
+            }
+        }
+
+        return {
+            state: this.state,
+            speaking: this.state === VAD_STATE.SPEAKING || this.state === VAD_STATE.STOPPING,
+            justStarted: justStarted,
+            justStopped: justStopped,
+            changed: before !== this.state,
+            energy: smoothed,
+        }
+    }
+}
+
 function splitForSpeech(text) {
     const source = String(text || '').replace(/\s+/g, ' ').trim()
     if (!source) return []
@@ -233,4 +321,4 @@ class TurnController {
     }
 }
 
-module.exports = { TurnController, STATE, DEFAULTS, splitForSpeech }
+module.exports = { TurnController, STATE, DEFAULTS, splitForSpeech, VadGate, VAD_STATE, VAD_DEFAULTS }
